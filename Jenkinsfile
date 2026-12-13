@@ -4,7 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        //PYTHON = ""
+        PYTHON = "C:\\Users\\Likhith S\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
     }
 
     stages {
@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-               bat 'C:\\Users\\Likhith S\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
+               bat ' %PYTHON%  --version'
             }
         }
 
