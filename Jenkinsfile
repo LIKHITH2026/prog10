@@ -5,7 +5,7 @@ pipeline {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
         PYTHON = "C:\\Users\\Likhith S\\AppData\\Local\\Programs\\Python\\Python314\\python.exe"
-        DOCKER = 'C:\\Users\\Likhith S\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+        DOCKER = "C:\\Users\\Likhith S\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
 
     stages {
@@ -17,20 +17,20 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-               bat '"%PYTHON%"  --version'
+                bat '"%PYTHON%" --version'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat '"%DOCKER%" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                bat '"%DOCKER%" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat '"%DOCKER%" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
-                  }
+                bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+            }
         }
     }
 
