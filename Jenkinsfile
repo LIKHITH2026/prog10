@@ -17,7 +17,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-               bat ' %PYTHON%  --version'
+               bat '"%PYTHON%"  --version'
             }
         }
 
